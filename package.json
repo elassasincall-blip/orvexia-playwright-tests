@@ -1,0 +1,17 @@
+{
+  "name": "orvexia-playwright-tests",
+  "version": "1.0.0",
+  "description": "End-to-end tests with Playwright + TypeScript for the live ORVEXIA websites",
+  "scripts": {
+    "test": "playwright test",
+    "test:chrome": "playwright test --project=chromium",
+    "report": "playwright show-report"
+  },
+  "keywords": [],
+  "author": "Ernys Nápoles Favier",
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11"
+  }
+}

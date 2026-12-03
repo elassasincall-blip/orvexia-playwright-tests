@@ -1,0 +1,14 @@
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Grabaciones crudas de codegen
+*.grabado.txt
+
+# Ejemplo que trae Playwright (no es mío)
+tests/example.spec.ts
