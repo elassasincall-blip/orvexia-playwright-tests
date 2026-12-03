@@ -12,7 +12,13 @@ for (const web of webs) {
   test(`${web.nombre} carga sin errores`, async ({ page }) => {
     const errores: string[] = [];
     page.on('pageerror', e => errores.push(e.message));                 // errores de JavaScript
-    page.on('console', m => { if (m.type() === 'error') errores.push(m.text()); });
+    page.on('console', m => {
+      if (m.type() !== 'error') return;
+      const texto = m.text();
+      // Ruido que no es un fallo de la web: Firefox avisa de cookies de Cloudflare (__cf_bm)
+      if (/Cookie .* has been rejected/i.test(texto)) return;
+      errores.push(texto);
+    });
 
     const respuesta = await page.goto(web.url);
     expect(respuesta?.status(), 'la web responde').toBeLessThan(400);   // 200 = OK
